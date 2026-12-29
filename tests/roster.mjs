@@ -1,0 +1,18 @@
+import {strict as assert} from 'node:assert';
+import {choose,unlocks} from '../dist/roster.js';
+assert.equal(choose('kai',0),'kai');
+assert.equal(choose('mira',19),'kai');
+assert.equal(choose('mira',20),'mira');
+assert.equal(choose('onyx',59),'kai');
+assert.equal(choose('onyx',60),'onyx');
+assert.equal(choose('other',1000),'kai');
+assert.deepEqual(unlocks(15,62).map(r=>r.id),['mira','onyx']);
+assert.deepEqual(unlocks(20,60).map(r=>r.id),['onyx']);
+assert.deepEqual(unlocks(60,500),[]);
+console.log('Roster unlocks and saved choices verified at both thresholds.');
+import {codeFor,importProgress} from '../dist/transfer.js';
+const saved={best:680,runs:16,coins:67},to={best:810,runs:4,coins:12},code=codeFor(saved);
+assert(importProgress(code,to));assert.deepEqual(to,{best:810,runs:16,coins:67});
+assert(importProgress(code,to));assert.equal(to.coins,67);assert.equal(choose('onyx',to.coins),'onyx');
+assert(!importProgress('unknown-code',to));assert(!importProgress('RR1-ZZZZZZZ-X-123',to));
+console.log('Portable records preserve best values, reject malformed codes and ignore duplicate imports.');

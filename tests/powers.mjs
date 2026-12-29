@@ -1,0 +1,15 @@
+import {newRun,advance,action,swipe} from '../dist/run.js';
+import assert from 'node:assert/strict';
+const g=newRun();
+advance(g,1.26);assert(g.wings>7.5&&g.wings<=8);assert.equal(g.coins,3);
+const jump=()=>action(g,swipe(0,-51,360));
+jump();advance(g,.38);jump();assert(g.flip>0);assert(g.airJump);
+advance(g,.16);const midway=g.vy;jump();assert.equal(g.vy,midway);
+advance(g,.24);assert(g.y>3.4);advance(g,.62);assert(!g.flip&&!g.airJump&&g.y===0);
+action(g,'left');advance(g,.94);assert(g.shield&&g.slow>4&&g.slow<=5);
+advance(g,.4);assert.equal(g.timeScale,.6);action(g,'right');advance(g,.19);assert.equal(g.x,0);
+advance(g,.68);assert(!g.shield&&!g.crash&&g.slow>0);assert(g.events.includes('smash'));
+advance(g,g.slow+.02);assert.equal(g.timeScale,1);assert(!g.slow);
+g.rows=g.rows.filter(r=>r.d>100);advance(g,g.wings+.05);assert(!g.wings);jump();advance(g,.25);jump();assert(!g.airJump);
+const start=newRun();assert(start.wings===0&&start.slow===0&&start.timeScale===1);
+console.log('Passed pickup, mid-air flip, triple-jump prevention, landing, shield break, active-time expiration and restored speed.');

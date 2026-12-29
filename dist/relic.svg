@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fffda0"/><stop offset=".43" stop-color="#ffbd21"/><stop offset=".8" stop-color="#d76500"/><stop offset="1" stop-color="#ffe456"/></linearGradient></defs>
+<circle cx="50" cy="52" r="47" stroke="#783208" stroke-width="3" fill="#c96009"/>
+<circle cx="50" cy="48" r="46" fill="url(#rim)" stroke="#ffdc4c" stroke-width="3"/>
+<circle cx="50" cy="48" r="38" fill="#ffaf00" stroke="#c46700" stroke-width="4"/>
+<path d="M50 13L57 28L71 20L68 37L85 39L72 50L84 61L67 62L70 78L56 69L50 84L43 69L29 78L32 62L15 60L28 50L15 38L32 37L29 20L43 28Z" fill="#ffe66b" stroke="#cb6101" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50" cy="49" r="16" fill="url(#rim)" stroke="#ce6b0c" stroke-width="3"/>
+<path d="M17 20L24 22L28 11L29 21L39 23L29 26L27 35L23 26L14 25Z" fill="#fffde8"/>
+</svg>
